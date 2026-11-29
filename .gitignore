@@ -1,0 +1,183 @@
+# ==============================================================================
+# Python
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing, linting, type-checking, coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+cython_debug/
+
+# ==============================================================================
+# Virtual Environments & Package Managers
+# ==============================================================================
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.conda/
+conda-meta/
+.uv/
+
+# ==============================================================================
+# Jupyter / Google Colab
+# ==============================================================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+.colab/
+sample_data/
+drive/
+*.nbconvert.ipynb
+
+# ==============================================================================
+# Datasets (keep directory structure via .gitkeep)
+# ==============================================================================
+data/*
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+!data/test/
+
+datasets/
+*.parquet
+*.arrow
+*.feather
+*.tfrecord
+*.h5
+*.hdf5
+*.sqlite
+*.sqlite3
+*.db
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.zip
+*.7z
+*.rar
+
+# ==============================================================================
+# Model Weights, Checkpoints, Caches & Experiment Tracking
+# ==============================================================================
+models/*
+!models/.gitkeep
+
+checkpoints/
+**/checkpoint-*/
+wandb/
+mlruns/
+mlartifacts/
+runs/
+tensorboard/
+events.out.tfevents.*
+
+# Model weight and serialization formats
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pb
+*.tflite
+*.gguf
+*.ggml
+*.ggjt
+*.ot
+*.mar
+*.mlmodel
+*.msgpack
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+adapter_model.*
+optimizer.pt
+scheduler.pt
+rng_state*.pth
+tokenizer.model
+
+# Framework caches
+.cache/
+.huggingface/
+hf_cache/
+huggingface_cache/
+.torch/
+.triton/
+
+# ==============================================================================
+# Temporary Files, Logs, OS & IDE Artifacts
+# ==============================================================================
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+tmp/
+temp/
+
+# OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
