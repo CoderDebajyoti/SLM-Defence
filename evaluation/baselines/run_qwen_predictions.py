@@ -100,16 +100,39 @@ def load_model_and_tokenizer(mode: str, adapter_dir: Path | None) -> tuple[Any, 
     return model, tokenizer, model_name
 
 
+def ensure_output_writable(output_path: Path, force: bool = False) -> None:
+    """Refuse to overwrite an existing prediction file unless --force is supplied."""
+    if output_path.exists() and not force:
+        raise FileExistsError(
+            f"Output file already exists: {output_path.as_posix()}. Pass --force to overwrite."
+        )
+
+
+def write_predictions(
+    output_path: Path,
+    predictions: list[dict[str, Any]],
+    force: bool = False,
+) -> None:
+    """Create parent directory if needed and write prediction records to JSONL."""
+    ensure_output_writable(output_path, force=force)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as f:
+        for row in predictions:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
 def run_predictions(
     mode: str,
     task: str,
     input_path: Path,
     output_path: Path,
     adapter_dir: Path | None = None,
+    force: bool = False,
 ) -> list[dict[str, Any]]:
     """Run deterministic inference and save predictions without reference fields."""
     import torch
 
+    ensure_output_writable(output_path, force=force)
     records = load_test_records(input_path)
     model, tokenizer, model_name = load_model_and_tokenizer(mode, adapter_dir)
     device = next(model.parameters()).device
@@ -165,11 +188,7 @@ def run_predictions(
             f"Prediction count mismatch: generated {len(predictions)} for {len(records)} inputs"
         )
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    with output_path.open("w", encoding="utf-8") as f:
-        for row in predictions:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
-
+    write_predictions(output_path, predictions, force=force)
     return predictions
 
 
@@ -182,6 +201,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--adapter-dir", type=Path, default=DEFAULT_ADAPTER_DIR)
     parser.add_argument("--input-path", type=Path, default=None)
     parser.add_argument("--output-path", type=Path, default=None)
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Allow overwriting an existing output file.",
+    )
     args = parser.parse_args(argv)
 
     if args.input_path is None:
@@ -199,6 +223,7 @@ def main() -> None:
         input_path=args.input_path,
         output_path=args.output_path,
         adapter_dir=args.adapter_dir if args.mode == "finetuned" else None,
+        force=args.force,
     )
     print(f"Saved {len(preds)} predictions to {args.output_path.as_posix()}")
 
