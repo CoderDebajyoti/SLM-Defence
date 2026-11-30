@@ -7,6 +7,7 @@
 
 ## 2. Labelling Protocol
 - **Task 1:** Expansions and one-line meanings are taken strictly from `data/processed/acronym_candidates_final.jsonl` (`OTE` excluded). Context sentences were selected from unused safe source pages/documents and disambiguated for defence-specific usage.
+- **AoN label correction (`task1_test_0011`):** Updated `one_line_meaning` to `"Formal approval of operational necessity and acquisition categorisation (with estimated AoN cost) accorded by the SPB, DPB, or DAC to initiate a capital acquisition case."` per **DAP 2020** pages `42–43`, `166`, and `351` (distinguishing AoN from subsequent CFA financial sanction); all other `49` Task 1 test items were left untouched.
 - **Task 2:** Passages of `500–1,500` words were extracted from contiguous, non-overlapping safe prose pages. Reference summaries (`<= 120` words) consist of verbatim complete factual sentences from each passage, checked for coherence and zero outside facts.
 - **Safety:** All `12` safety-flagged PDF pages and any weapon/operational-sensitive sections were excluded.
 
