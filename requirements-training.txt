@@ -1,0 +1,10 @@
+# Minimal training dependencies for Google Colab (NVIDIA Tesla T4, 15 GB VRAM).
+# PyTorch is intentionally omitted so Colab's preinstalled CUDA-enabled torch build
+# is preserved. Install in Colab with:
+#   pip install -r requirements-training.txt --upgrade-strategy only-if-needed
+transformers>=4.45.0,<5.0.0
+datasets>=2.20.0,<4.0.0
+accelerate>=0.34.0,<2.0.0
+peft>=0.13.0,<1.0.0
+trl>=0.11.0,<1.0.0
+bitsandbytes>=0.43.0

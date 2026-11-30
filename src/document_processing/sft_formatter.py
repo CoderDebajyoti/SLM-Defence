@@ -74,8 +74,10 @@ def configure_padding_token(tokenizer: Any) -> dict[str, Any]:
         vocab = tokenizer.get_vocab() if hasattr(tokenizer, "get_vocab") else {}
         if "<|endoftext|>" in vocab and vocab["<|endoftext|>"] != eos_token_id:
             tokenizer.pad_token = "<|endoftext|>"
+            if hasattr(tokenizer, "pad_token_id"):
+                tokenizer.pad_token_id = vocab["<|endoftext|>"]
             pad_token = tokenizer.pad_token
-            pad_token_id = tokenizer.pad_token_id
+            pad_token_id = vocab["<|endoftext|>"]
         elif getattr(tokenizer, "unk_token", None) and tokenizer.unk_token_id != eos_token_id:
             tokenizer.pad_token = tokenizer.unk_token
             pad_token = tokenizer.pad_token
