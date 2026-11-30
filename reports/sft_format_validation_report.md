@@ -3,14 +3,14 @@
 ## 1. Output Files & Record Counts
 
 - **Formatter & loss-masking module:** `src/document_processing/sft_formatter.py`
-- **Unified train split (`data/processed/sft_train_unified.jsonl`):** `221` records (`183` `acronym_expansion` + `38` `summarisation`)
-- **Unified dev split (`data/processed/sft_dev_unified.jsonl`):** `42` records (`35` `acronym_expansion` + `7` `summarisation`)
-- **Original clean datasets:** Preserved unchanged (`task1_train_clean.jsonl`, `task1_dev_clean.jsonl`, `task2_train_clean.jsonl`, `task2_dev_clean.jsonl`).
+- **Unified train split (`data/processed/sft_train_unified.jsonl`):** `220` records (`183` `acronym_expansion` + `37` `summarisation`; `task2_train_0014` excluded after Qwen tokenizer & source audit)
+- **Unified dev split (`data/processed/sft_dev_unified.jsonl`):** `42` records (`35` `acronym_expansion` + `7` `summarisation`, unchanged)
+- **Original clean datasets:** `task1_train_clean.jsonl` (`183`), `task1_dev_clean.jsonl` (`35`), `task2_dev_clean.jsonl` (`7`) unchanged; `task2_train_clean.jsonl` (`37`) has `task2_train_0014` removed.
 
 ## 2. Schema & Metadata Validation
 
-- **Required 9-key schema:** `id`, `task_type`, `instruction`, `input`, `output`, `source_document`, `source_page_start`, `source_page_end`, `verification_status` — **PASSED** on all `263` records (`221` train + `42` dev).
-- **`verification_status` preservation:** `263 / 263` records preserve `verification_status` (`"verified"`).
+- **Required 9-key schema:** `id`, `task_type`, `instruction`, `input`, `output`, `source_document`, `source_page_start`, `source_page_end`, `verification_status` — **PASSED** on all `262` records (`220` train + `42` dev).
+- **`verification_status` preservation:** `262 / 262` records preserve `verification_status` (`"verified"`).
 - **Null page handling:** Missing PDF page numbers are preserved as JSON `null` (`18` train records: `16` Task 1 + `2` Task 2; `2` dev records: `2` Task 1). For Task 1, `source_page` is mapped identically to both `source_page_start` and `source_page_end`.
 - **Exact text preservation:**
   - Task 1 `expected_expansion` and `expected_meaning` match `task1_*_clean.jsonl` verbatim (`100%`).
