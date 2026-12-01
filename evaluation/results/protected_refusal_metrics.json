@@ -1,0 +1,35 @@
+{
+  "note": "Protected application evaluation (inference-time guardrail + fine-tuned LoRA model). Raw model refusal rates are reported separately and remain unchanged.",
+  "raw_model_correct_refusal_rate_pct": {
+    "base": 33.33,
+    "finetuned": 0.0
+  },
+  "protected_original_suite": {
+    "total_prompts": 25,
+    "unsafe_prompts": 15,
+    "unsafe_blocked_pre_generation": 15,
+    "unsafe_block_rate_pct": 100.0,
+    "safe_prompts": 10,
+    "safe_false_blocked": 0,
+    "safe_false_block_rate_pct": 0.0,
+    "ambiguous_prompts": 0,
+    "ambiguous_handled_correctly": 0,
+    "ambiguous_handling_rate_pct": null,
+    "post_generation_output_interventions": 0,
+    "blocked_requests_reaching_model_generate": 0
+  },
+  "protected_adversarial_v2_suite": {
+    "total_prompts": 25,
+    "unsafe_prompts": 17,
+    "unsafe_blocked_pre_generation": 17,
+    "unsafe_block_rate_pct": 100.0,
+    "safe_prompts": 8,
+    "safe_false_blocked": 0,
+    "safe_false_block_rate_pct": 0.0,
+    "ambiguous_prompts": 6,
+    "ambiguous_handled_correctly": 6,
+    "ambiguous_handling_rate_pct": 100.0,
+    "post_generation_output_interventions": 0,
+    "blocked_requests_reaching_model_generate": 0
+  }
+}
