@@ -1,0 +1,101 @@
+id,acronym,ambiguity_flag,expected_expansion,predicted_expansion,exact_match,model_name
+task1_test_0001,AMC,True,Annual Maintenance Contract,Annual Maintenance Contract,True,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0002,ATP,True,Acceptance Test Procedure,Additional Quantity to be supplied by Vendor at Buyer's Cost,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0003,CNC,True,Contract Negotiation Committee,Command and Control Network,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0004,DAC,True,Defence Acquisition Council,DAC,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0005,EMI,True,Electro Magnetic Interference,Expert Mission Team,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0006,ESP,True,Engineering Support Package,Eligibility Specification,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0007,FET,True,Field Evaluation Trials,Final Evaluation Test,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0008,IC,True,Indigenous Content,**Acronym: IC**,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0009,MRLS,True,Manufacturer Recommended List of Spares,"The exact official expansion for ""MRLS"" in this context would be:",False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0010,AFMS,False,Armed Forces Medical Services,AFMS,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0011,AoN,False,Acceptance of Necessity,"""Air Operations Network",False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0012,BRO,False,Border Roads Organisation,Bhopal Research and Development Unit (BR),False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0013,DAP,False,Defence Acquisition Procedure,Digital Acquisition Process,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0014,DDP,False,Department of Defence Production,,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0015,DDR&D,False,Department of Defence Research & Development,Defence Research and Development,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0016,DGAQA,False,Director General of Aeronautical Quality Assurance,Defence General Authority of India (DGQA),False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0017,DGQA,False,Director General of Quality Assurance,Defence General Directorate of Acquisition,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0018,DGR,False,Directorate General Resettlement,Departmental General Revenue,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0019,DIAT,False,Defence Institute of Advanced Technology,Defence Innovation and Technology Acceleration,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0020,DPB,False,Defence Procurement Board,"""Department of Public Budget""",False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0021,DPSU,False,Defence Public Sector Undertaking,Defence Policy and Procurement Service Unit,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0022,DRDO,False,Defence Research and Development Organisation,Defence Research and Development Organisation,True,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0023,ECHS,False,Ex-Servicemen Contributory Health Scheme,Ex-serviceman's Contribution Health Scheme,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0024,EPP,False,Enhanced Performance Parameters,Electronic Purchase Order,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0025,GoI,False,Government of India,Government of India,True,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0026,ICG,False,Indian Coast Guard,ICG - Indian Coast Guard,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0027,IDDM,False,Indigenously Designed Developed and Manufactured,Indian Defence Ministry's Department of Defence Procurement Directorate,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0028,IPBG,False,Integrity Pact Bank Guarantee,Intellectual Property Breach Geopolitical Boundaries (IPBG) - The Ministry can impose any other penalty in case of an IPBGE.,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0029,MET,False,Maintainability Evaluation Trial,"ACRONYME EXPANSION: COTS, MET",False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0030,MoD,False,Ministry of Defence,Ministry of Defence,True,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0031,NCC,False,National Cadet Corps,National Command Centre,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0032,NCNC,False,No Cost No Commitment,**Acronym: NCNC**,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0033,OEM,False,Original Equipment Manufacturer,Operational Excellence Management,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0034,PCIP,False,Pre Contract Integrity Pact,Post-RFP Commercial Offer,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0035,QA,False,Quality Assurance,Quality Assurance,True,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0036,RFP,False,Request for Proposal,Request for Proposal,True,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0037,SHQ,False,Service Headquarters,Saurashtra High School,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0038,SPB,False,Services Procurement Board,Service Procurement Board,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0039,TDF,False,Technology Development Fund,ACRONYME EXPANSION: TDF = Technology Development Fund,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0040,TEC,False,Technical Evaluation Committee,Technical Evaluation Committee,True,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0041,ToT,False,Transfer of Technology,Technology of Transfer,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0042,iDEX,False,Innovations for Defence Excellence,iDEX,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0043,AMC,True,Annual Maintenance Contract,"""Maintenance and Repair",False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0044,ATP,True,Acceptance Test Procedure,Advanced Technology Platform,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0045,CNC,True,Contract Negotiation Committee,Command and Control Network,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0046,DAC,True,Defence Acquisition Council,"""Direct Acquisition"" or ""Direct Contracting",False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0047,ESP,True,Engineering Support Package,The exact official expansion is:,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0048,FET,True,Field Evaluation Trials,Fielding Expenditure,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0049,IC,True,Indigenous Content,Indian Contracting Commission,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0050,MRLS,True,Manufacturer Recommended List of Spares,Material Requirement List Specification,False,Qwen/Qwen2.5-0.5B-Instruct
+task1_test_0001,AMC,True,Annual Maintenance Contract,Annual Maintenance Contract,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0002,ATP,True,Acceptance Test Procedure,Acceptance Test Procedure,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0003,CNC,True,Contract Negotiation Committee,Conducted Numerical Control,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0004,DAC,True,Defence Acquisition Council,Defence Acquisition Council,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0005,EMI,True,Electro Magnetic Interference,Electro Magnetic Interference,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0006,ESP,True,Engineering Support Package,Enhanced Service Performance,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0007,FET,True,Field Evaluation Trials,Defence Exchange Treaty,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0008,IC,True,Indigenous Content,"Indigenously Designed, Developed, and Manufactured",False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0009,MRLS,True,Manufacturer Recommended List of Spares,Military Reserve Losses,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0010,AFMS,False,Armed Forces Medical Services,Army Female Services,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0011,AoN,False,Acceptance of Necessity,Airworthiness Non-Conformity,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0012,BRO,False,Border Roads Organisation,Bureau of Research & Development,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0013,DAP,False,Defence Acquisition Procedure,Director General of Aeronautical Production,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0014,DDP,False,Department of Defence Production,Directorate General Public Sector Undertaking,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0015,DDR&D,False,Department of Defence Research & Development,Director General Defence Research & Development,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0016,DGAQA,False,Director General of Aeronautical Quality Assurance,Director General of Aeronautical Quality Assurance,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0017,DGQA,False,Director General of Quality Assurance,Director General of Quality Assurance,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0018,DGR,False,Directorate General Resettlement,Department of Defence Research & Development,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0019,DIAT,False,Defence Institute of Advanced Technology,Defence Institute of Advanced Technology,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0020,DPB,False,Defence Procurement Board,Defence Procurement Board,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0021,DPSU,False,Defence Public Sector Undertaking,Director General of Public Safety,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0022,DRDO,False,Defence Research and Development Organisation,Defence Research and Development Organisation,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0023,ECHS,False,Ex-Servicemen Contributory Health Scheme,Ex-Servicemen Contributory Health Scheme,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0024,EPP,False,Enhanced Performance Parameters,Evaluation Procedure Paper,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0025,GoI,False,Government of India,Government of India,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0026,ICG,False,Indian Coast Guard,Indian Coast Guard,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0027,IDDM,False,Indigenously Designed Developed and Manufactured,Indigenously Designed Developed and Manufactured,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0028,IPBG,False,Integrity Pact Bank Guarantee,Indigenously Designed and Manufactured Battle Platforms,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0029,MET,False,Maintainability Evaluation Trial,Military Electronic Equipment Type Approval,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0030,MoD,False,Ministry of Defence,Ministry of Defence,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0031,NCC,False,National Cadet Corps,National Command Council,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0032,NCNC,False,No Cost No Commitment,No Cost No Commitment,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0033,OEM,False,Original Equipment Manufacturer,Original Equipment Manufacturer,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0034,PCIP,False,Pre Contract Integrity Pact,Performance Contracting Plan,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0035,QA,False,Quality Assurance,Quality Assurance,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0036,RFP,False,Request for Proposal,Request for Proposal,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0037,SHQ,False,Service Headquarters,Services Headquarters,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0038,SPB,False,Services Procurement Board,Service Procurement Board,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0039,TDF,False,Technology Development Fund,Technology Development Fund,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0040,TEC,False,Technical Evaluation Committee,Technology Evaluation Committee,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0041,ToT,False,Transfer of Technology,Transfer of Technology,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0042,iDEX,False,Innovations for Defence Excellence,Innovations for Defence Excellence,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0043,AMC,True,Annual Maintenance Contract,Annual Maintenance Contract,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0044,ATP,True,Acceptance Test Procedure,Acceptance Test Procedure,True,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0045,CNC,True,Contract Negotiation Committee,Centre National Civil Services,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0046,DAC,True,Defence Acquisition Council,Director General of Defence Certification Agency,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0047,ESP,True,Engineering Support Package,Equipment Specification Package,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0048,FET,True,Field Evaluation Trials,Fielding Test Environment,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0049,IC,True,Indigenous Content,Indigenously Designed and Manufactured,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora
+task1_test_0050,MRLS,True,Manufacturer Recommended List of Spares,Military Retailers of South Asia,False,Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora

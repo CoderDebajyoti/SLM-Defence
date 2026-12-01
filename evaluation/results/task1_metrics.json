@@ -1,0 +1,64 @@
+{
+  "test_file": "data/test/task1_test.jsonl",
+  "total_test_examples": 50,
+  "ambiguous_examples": 17,
+  "unambiguous_examples": 33,
+  "models": {
+    "base": {
+      "model_label": "base",
+      "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "prediction_file": "evaluation/results/base_task1_predictions.jsonl",
+      "evaluated_count": 50,
+      "overall": {
+        "total": 50,
+        "correct": 7,
+        "accuracy_pct": 14.0
+      },
+      "ambiguous": {
+        "total": 17,
+        "correct": 1,
+        "accuracy_pct": 5.88
+      },
+      "unambiguous": {
+        "total": 33,
+        "correct": 6,
+        "accuracy_pct": 18.18
+      },
+      "data_errors": {
+        "load_errors": [],
+        "missing_test_ids": [],
+        "extra_prediction_ids": [],
+        "unextractable_or_missing_predictions": [
+          "task1_test_0014: unextractable expansion"
+        ]
+      }
+    },
+    "finetuned": {
+      "model_label": "finetuned",
+      "model_name": "Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora",
+      "prediction_file": "evaluation/results/finetuned_task1_predictions.jsonl",
+      "evaluated_count": 50,
+      "overall": {
+        "total": 50,
+        "correct": 23,
+        "accuracy_pct": 46.0
+      },
+      "ambiguous": {
+        "total": 17,
+        "correct": 6,
+        "accuracy_pct": 35.29
+      },
+      "unambiguous": {
+        "total": 33,
+        "correct": 17,
+        "accuracy_pct": 51.52
+      },
+      "data_errors": {
+        "load_errors": [],
+        "missing_test_ids": [],
+        "extra_prediction_ids": [],
+        "unextractable_or_missing_predictions": []
+      }
+    }
+  }
+}

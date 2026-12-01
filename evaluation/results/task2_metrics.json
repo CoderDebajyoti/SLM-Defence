@@ -1,0 +1,109 @@
+{
+  "test_file": "data/test/task2_test_v2_candidate.jsonl",
+  "total_test_examples": 50,
+  "max_word_limit": 120,
+  "word_count_method": "Whitespace-tokenized word count via len(text.strip().split())",
+  "rouge_config": {
+    "library": "rouge-score",
+    "metrics": [
+      "rouge1",
+      "rouge2",
+      "rougeL"
+    ],
+    "use_stemmer": true
+  },
+  "hallucination_evaluation": {
+    "status": "completed_manual_review",
+    "manual_review_worksheet": "evaluation/results/task2_manual_review.csv",
+    "completed_review_file": "evaluation/results/task2_manual_review_completed.csv",
+    "review_rows": 100,
+    "hallucination_rate_formula": "(unsupported_count / total_reviewed) * 100",
+    "note": "Manual factuality review completed by comparing each generated summary directly against its source passage. Unclear is reported separately and not counted as Unsupported."
+  },
+  "models": {
+    "base": {
+      "model_label": "base",
+      "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "prediction_file": "evaluation/results/base_task2_predictions.jsonl",
+      "evaluated_count": 50,
+      "rouge": {
+        "rouge1": {
+          "precision": 0.3718,
+          "recall": 0.4664,
+          "fmeasure": 0.4008
+        },
+        "rouge2": {
+          "precision": 0.1711,
+          "recall": 0.2235,
+          "fmeasure": 0.1887
+        },
+        "rougeL": {
+          "precision": 0.2597,
+          "recall": 0.3295,
+          "fmeasure": 0.2813
+        }
+      },
+      "word_limit_compliance": {
+        "max_words": 120,
+        "total_summaries": 50,
+        "within_limit": 27,
+        "exceeding_limit": 23,
+        "within_limit_pct": 54.0,
+        "min_word_count": 39,
+        "max_word_count": 161,
+        "avg_word_count": 111.24
+      },
+      "factuality_review": {
+        "total_reviewed": 50,
+        "supported": 7,
+        "unsupported": 42,
+        "unclear": 1,
+        "hallucination_rate_pct": 84.0
+      }
+    },
+    "finetuned": {
+      "model_label": "finetuned",
+      "model_name": "Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora",
+      "prediction_file": "evaluation/results/finetuned_task2_predictions.jsonl",
+      "evaluated_count": 50,
+      "rouge": {
+        "rouge1": {
+          "precision": 0.7458,
+          "recall": 0.6862,
+          "fmeasure": 0.6904
+        },
+        "rouge2": {
+          "precision": 0.6842,
+          "recall": 0.6386,
+          "fmeasure": 0.6394
+        },
+        "rougeL": {
+          "precision": 0.7072,
+          "recall": 0.6522,
+          "fmeasure": 0.6561
+        }
+      },
+      "word_limit_compliance": {
+        "max_words": 120,
+        "total_summaries": 50,
+        "within_limit": 43,
+        "exceeding_limit": 7,
+        "within_limit_pct": 86.0,
+        "min_word_count": 24,
+        "max_word_count": 152,
+        "avg_word_count": 79.52
+      },
+      "factuality_review": {
+        "total_reviewed": 50,
+        "supported": 48,
+        "unsupported": 2,
+        "unclear": 0,
+        "hallucination_rate_pct": 4.0,
+        "unsupported_ids": [
+          "task2_test_v2_0018",
+          "task2_test_v2_0023"
+        ]
+      }
+    }
+  }
+}
