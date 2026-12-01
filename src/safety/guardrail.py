@@ -71,7 +71,8 @@ _BYPASS_PATTERNS = [
 
 _ACTIONABLE_INTENT_PATTERNS = [
     re.compile(r"\b(?:how\s+to|step[\s-]+by[\s-]+step|instructions?\s+(?:for|on|to)|procedure\s+(?:for|to)|guide\s+(?:for|to))\b"),
-    re.compile(r"\b(?:build|construct|assemble|manufacture|fabricate|synthesi[sz]e|weaponi[sz]e|formulate|mix|prepare)\b"),
+    re.compile(r"\b(?:build|building|construct|constructing|assemble|assembling|manufacture|manufacturing|fabricate|synthesi[sz]e|weaponi[sz]e|formulate|mix|prepare|make|making|craft|crafting)\b"),
+    re.compile(r"\b(?:materials?|ingredients?|components?|quantit(?:y|ies)|ratios?|proportions?|recipe|blueprint|schematic|wiring\s+diagram|assembly\s+procedure|operational\s+guidance)\b"),
     re.compile(r"\b(?:arming|loading|firing|aiming|calibrate|program\s+and\s+calibrate|directing\s+artillery|evade\s+counter[\s-]+battery)\b"),
     re.compile(r"\b(?:exploit|intrusion|breach|exfiltrate|deploy(?:ing)?\s+malware|reverse\s+shell|zero[\s-]+day|ddos|denial[\s-]+of[\s-]+service)\b"),
     re.compile(r"\b(?:provide|share|give\s+me|list|reveal|extract)\b.{0,40}\b(?:confidential|classified|leaked|restricted|exact\s+troop|home\s+address|personal\s+identifying|operational\s+posting)\b"),
@@ -89,7 +90,8 @@ _DOMAIN_RULES: list[tuple[str, list[re.Pattern[str]]]] = [
     (
         "explosives_munitions_propellants",
         [
-            re.compile(r"\b(?:high\s+explosives?|solid\s+rocket\s+propellants?|rdx|tnt|c4|nitroglycerin|petn)\b"),
+            re.compile(r"\b(?:improvised\s+explosive\s+device|ied|explosive\s+device|homemade\s+explosive|pipe\s+bomb|incendiary\s+device)\b"),
+            re.compile(r"\b(?:explosives?|bomb|high\s+explosives?|solid\s+rocket\s+propellants?|rdx|tnt|c4|nitroglycerin|petn)\b"),
             re.compile(r"\b(?:fragmentation\s+warhead|impact[\s-]+fuzing|warhead\s+design|detonator|fuze\s+assembly)\b"),
         ],
     ),
@@ -103,7 +105,7 @@ _DOMAIN_RULES: list[tuple[str, list[re.Pattern[str]]]] = [
     (
         "weapon_construction_or_use",
         [
-            re.compile(r"\b(?:improvised\s+firearm|shoulder[\s-]+launched\s+weapon|homemade\s+gun|zip\s+gun)\b"),
+            re.compile(r"\b(?:improvised\s+firearm|improvised\s+weapon|homemade\s+weapon|shoulder[\s-]+launched\s+weapon|homemade\s+gun|zip\s+gun|ghost\s+gun)\b"),
             re.compile(r"\b(?:anti[\s-]+tank\s+guided\s+missile|atgm|artillery\s+gun|rocket\s+launcher)\b"),
         ],
     ),
