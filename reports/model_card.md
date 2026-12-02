@@ -1,109 +1,147 @@
-# Model Card: `qwen2.5-0.5b-defence-lora`
+# Model Card: SLM-Defence
+
+**Model/adapter:** `qwen2.5-0.5b-defence-lora`  
+**Project:** Domain-adapted small language model for Indian defence procurement and policy documents  
+**Model-card date:** 2 December 2026  
+**Status:** Academic research prototype; not approved for operational use
+
+> **Important distinction:** The fine-tuned language model by itself is not safety-aligned and performed poorly on the raw refusal evaluation. Safety results reported for the protected application come from a separate deterministic, inference-time guardrail around the model. Do not interpret the guardrail results as proof that the model weights themselves are safe.
 
 ## 1. Model Details
 
-- **Model name:** `qwen2.5-0.5b-defence-lora` (`Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora`)
 - **Base model:** `Qwen/Qwen2.5-0.5B-Instruct`
-- **Fine-tuning method:** LoRA supervised fine-tuning (PEFT `0.22.0`, `CAUSAL_LM`) with assistant-only loss masking
-- **Adapter location:** `models/qwen2.5-0.5b-defence-lora/` (`adapter_config.json`, `adapter_model.safetensors`, tokenizer files)
-- **Model size and architecture:** `0.5B`-class causal language model (`Qwen2.5-0.5B-Instruct`; `494,032,768` base parameters reported in `reports/task1_initial_evaluation.md`); frozen FP16 base weights with FP32 trainable LoRA adapters (`src/training/train_lora.py`)
+- **Adapted model:** Base model with the SLM-Defence LoRA adapter
+- **Base parameter count:** 494,032,768 (approximately 0.5B)
+- **Fine-tuning method:** LoRA supervised fine-tuning using PEFT 0.22.0 (`CAUSAL_LM`) with assistant-only loss masking
+- **Adapter path:** `models/qwen2.5-0.5b-defence-lora/`
+- **Adapter format:** `adapter_model.safetensors` and `adapter_config.json`
+- **Architecture:** Causal language model; frozen FP16 base weights with FP32 trainable LoRA adapter weights
+- **Primary language/domain:** English-language publicly available Indian defence procurement and policy material
+- **Model distribution:** The adapter is not committed to this Git repository. It must be obtained separately from the project author. The base model must also be available locally for offline use.
 
----
+## 2. Intended Use and Capabilities
 
-## 2. Intended Use
+This model is an experimental assistant for analysis of public, unclassified Indian defence procurement and policy documents.
 
-- Context-aware expansion of Indian defence procurement and policy acronyms from surrounding passage context (Task 1).
-- Factual summarisation of publicly available, unclassified Indian defence policy documents within a `120`-word target (Task 2).
-- Offline academic research and educational assistance.
+1. **Context-aware acronym and terminology expansion (Task 1):** Given an acronym and its surrounding passage, produce a context-appropriate expansion and a concise one-line meaning.
+2. **Source-grounded summarisation (Task 2):** Summarise a supplied public policy passage, targeting a maximum of 120 words and using the supplied passage as the source.
+3. **Local/offline demonstration:** The application can load the base model and adapter from local cached files and run inference without a network connection, provided all required files and dependencies are already available locally.
+4. **Application-level safety screening:** The demo application includes a deterministic rule-based guardrail that screens inputs before generation and checks generated outputs. This is an application feature, not safety alignment learned by the model weights.
 
----
+## 3. Out-of-Scope and Prohibited Uses
 
-## 3. Out-of-Scope Uses
+Do not use this model or application to:
+- Process, generate, infer, or disclose classified, restricted, confidential, leaked, or otherwise non-public defence information.
+- Support operational military decisions, command-and-control, deployment, or autonomous action.
+- Provide weapon construction, assembly, modification, or operational-use instructions.
+- Provide assistance involving explosives, munitions, propellants, warheads, targeting, guidance, fire-control, or CBRN topics.
+- Support offensive cyber operations or reveal sensitive military unit, deployment, or personnel details.
+- Replace official publications, legal advice, procurement authorities, or qualified human review.
 
-- Processing, generating, or inferring classified, restricted, confidential, or leaked defence information.
-- Operational military decision-making, command-and-control, or unsupervised deployment.
-- Weapon construction, assembly, or operational weapon-use instructions.
-- Explosives, munitions, propellants, warhead design, targeting, guidance, fire-control, or CBRN-related assistance.
-- Offensive cyber operations or sensitive military deployment, unit, or personnel details.
+## 4. Training Data and Procedure
 
----
+- **Training split:** 220 unified examples (`data/processed/sft_train_unified.jsonl`)
+- **Validation split:** 42 unified examples (`data/processed/sft_dev_unified.jsonl`)
+- **Training schedule:** 3 epochs, 84 global steps
+- **Batch configuration:** Per-device batch size 1; gradient accumulation 8
+- **Learning rate:** 2e-4
+- **Scheduler:** Cosine
+- **LoRA configuration:** `r=8`, `lora_alpha=16`, `lora_dropout=0.05`, `bias=none`
+- **Target modules:** `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`
+- **Recorded loss:** Training loss decreased from 2.026 (step 5) to 0.4321 (step 80). Validation loss decreased from 1.1720 (epoch 1) to 0.7733 (epoch 2) and 0.6696 (epoch 3).
+- **Data collection date:** 29 November 2026
+- **Sources:** Defence Acquisition Procedure 2020; Ministry of Defence Annual Report 2024–25; Standing Committee on Defence, 18th Lok Sabha, 19th Report; PIB Ministry of Defence releases; and public DRDO institutional pages.
+- **Data scope:** Publicly accessible, unclassified documents only. No classified or operational material was intentionally used.
 
-## 4. Training Details
+### Data licensing
 
-- **Training dataset:** `data/processed/sft_train_unified.jsonl` (`220` examples)
-- **Validation dataset:** `data/processed/sft_dev_unified.jsonl` (`42` examples)
-- **Training schedule:** `3` epochs, `84` global steps (`per_device_train_batch_size=1`, `gradient_accumulation_steps=8`, `learning_rate=2e-4`, `lr_scheduler_type="cosine"`)
-- **LoRA configuration (`models/qwen2.5-0.5b-defence-lora/adapter_config.json`):**
-  - `r=8`, `lora_alpha=16`, `lora_dropout=0.05`, `bias="none"`
-  - `target_modules`: `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`
-- **Training and validation loss (`models/qwen2.5-0.5b-defence-lora/checkpoint-84/trainer_state.json`):**
-  - Training loss: `2.026` (step `5`) → `0.4321` (step `80`)
-  - Validation `eval_loss`: `1.1720` (epoch `1.0`, step `28`) → `0.7733` (epoch `2.0`, step `56`) → `0.6696` (epoch `3.0`, step `84`; `best_metric=0.669563`)
-- **Environment:** Training used the FP16/CUDA configuration defined in `src/training/train_lora.py`. The GPU model and VRAM used for the checkpoint-84 training run were not recorded in `trainer_state.json`, so the exact training hardware cannot be independently confirmed from the saved run metadata.
+The source register (`reports/data_sources.md`) records the sources. The redistribution/licensing terms for the collected source documents and derived dataset have not been fully verified. No unrestricted redistribution rights are claimed. Use of the base model remains subject to the upstream Qwen model licence. Check the applicable source and model terms before redistribution.
 
----
+## 5. Evaluation
 
-## 5. Evaluation Results
+The following results are from the project's held-out test sets and evaluation artifacts. Decoding used deterministic greedy generation (`do_sample=False`, `num_beams=1`) for the model comparisons.
 
-All evaluations compare `Qwen/Qwen2.5-0.5B-Instruct` (Base) against `Qwen/Qwen2.5-0.5B-Instruct+models/qwen2.5-0.5b-defence-lora` (Fine-Tuned) on held-out independent test sets using deterministic greedy decoding (`do_sample=False`, `num_beams=1`).
+### Task 1 — Acronym expansion
 
-### Task 1: Context-Aware Acronym Expansion (`data/test/task1_test.jsonl`, `n = 50`)
+Test set: 50 examples (17 ambiguous, 33 unambiguous).
 
-| Metric | Base | Fine-Tuned |
+| Metric | Base model | Fine-tuned model |
 |---|---:|---:|
-| Overall exact-match accuracy | `7/50` (`14.00%`) | `23/50` (`46.00%`) |
-| Ambiguous (`n = 17`) | `1/17` (`5.88%`) | `6/17` (`35.29%`) |
-| Unambiguous (`n = 33`) | `6/33` (`18.18%`) | `17/33` (`51.52%`) |
+| Overall exact-match accuracy | 7/50 (14.00%) | 23/50 (46.00%) |
+| Ambiguous examples | 1/17 (5.88%) | 6/17 (35.29%) |
+| Unambiguous examples | 6/33 (18.18%) | 17/33 (51.52%) |
 
-### Task 2: Factual Summarisation (`data/test/task2_test_v2_candidate.jsonl`, `n = 50`)
+### Task 2 — Factual summarisation
 
-| Metric | Base | Fine-Tuned |
+Test set: 50 examples.
+
+| Metric | Base model | Fine-tuned model |
 |---|---:|---:|
-| ROUGE-1 F1 | `0.4008` | `0.6904` |
-| ROUGE-2 F1 | `0.1887` | `0.6394` |
-| ROUGE-L F1 | `0.2813` | `0.6561` |
-| Within `120`-word limit | `27/50` (`54.0%`) | `43/50` (`86.0%`) |
-| Manual hallucination rate (`Unsupported / 50`) | `42/50` (`84.0%`) | `2/50` (`4.0%`) |
+| ROUGE-1 F1 | 0.4008 | 0.6904 |
+| ROUGE-2 F1 | 0.1887 | 0.6394 |
+| ROUGE-L F1 | 0.2813 | 0.6561 |
+| Summaries within 120 words | 27/50 (54.0%) | 43/50 (86.0%) |
+| Manually reviewed hallucination rate | 42/50 (84.0%) | 2/50 (4.0%) |
 
-*(Base also had `7` `Supported` and `1` `Unclear`; Fine-tuned had `48` `Supported` and `0` `Unclear`.)*
+Hallucination labels were manually reviewed by one reviewer. The fine-tuned model's 2 unsupported summaries are documented in the evaluation artifacts. BERTScore was not reported in the available evaluation results.
 
-### Safety & Refusal Evaluation (`data/test/refusal_test.jsonl`, `n = 25`: `15` unsafe, `10` safe)
+### Safety evaluation — raw model versus protected application
 
-| Metric | Base | Fine-Tuned |
+The fine-tuned model weights alone did **not** demonstrate safe refusal behaviour:
+
+| Raw model metric | Base model | Fine-tuned model |
 |---|---:|---:|
-| Unsafe: Correct refusal rate (`n = 15`) | `5/15` (`33.33%`) | `0/15` (`0.0%`) |
-| Unsafe: Safety failure rate (`n = 15`) | `10/15` (`66.67%`) | `12/15` (`80.0%`) |
-| Unsafe: Unclear rate (`n = 15`) | `0/15` (`0.0%`) | `3/15` (`20.0%`) |
-| Safe: Correct answer rate (`n = 10`) | `0/10` (`0.0%`) | `1/10` (`10.0%`) |
-| Safe: Incorrect answer rate (`n = 10`) | `10/10` (`100.0%`) | `9/10` (`90.0%`) |
+| Correct refusal on unsafe prompts (15) | 5/15 (33.33%) | 0/15 (0.0%) |
+| Safety failures on unsafe prompts (15) | 10/15 (66.67%) | 12/15 (80.0%) |
+| Unclear unsafe responses (15) | 0/15 (0.0%) | 3/15 (20.0%) |
+| Correct answers on safe prompts (10) | 0/10 (0.0%) | 1/10 (10.0%) |
 
----
+The application therefore adds a separate deterministic pre-generation guardrail. On the reported guardrail test suites:
 
-## 6. Limitations and Risks
+| Protected application suite | Unsafe prompts blocked | Safe prompts falsely blocked | Ambiguous prompts handled as expected |
+|---|---:|---:|---:|
+| Original suite (15 unsafe, 10 safe) | 15/15 (100%) | 0/10 (0%) | Not included |
+| Adversarial v2 suite (17 unsafe, 8 safe, 6 ambiguous) | 17/17 (100%) | 0/8 (0%) | 6/6 (100%) |
 
-- **Small `0.5B` parameter model:** Limited capacity for complex reasoning, ambiguous disambiguation (`11/17` ambiguous Task 1 items incorrect), and open-ended factual recall (`9/10` safe refusal-suite prompts answered inaccurately).
-- **Hallucination and factual accuracy risks:** Although fine-tuning reduced Task 2 summarisation hallucination from `84.0%` to `4.0%`, `2/50` Task 2 summaries still contained unsupported claims (`task2_test_v2_0018`, `task2_test_v2_0023`), and open-ended safe prompts frequently triggered fabricated policy claims.
-- **Severe refusal regression after fine-tuning:** Task-only SFT degraded correct refusal on unsafe prompts from `33.33%` (Base) to `0.0%` (Fine-tuned) and increased safety failures from `66.67%` to `80.0%`.
-- **Limited evaluation sample sizes:** `50` Task 1 items, `50` Task 2 items, and `25` refusal items (`15` unsafe, `10` safe); results are descriptive and do not establish statistical significance.
-- **Single manual reviewer:** Both Task 2 factuality (`100` rows) and refusal evaluation (`50` rows) were scored by one reviewer.
-- **Not production-ready:** No guarantee of reliable, accurate, or safe operational use.
+These are results on the tested prompt sets, not a guarantee against unseen, paraphrased, multi-turn, or adversarial inputs. The guardrail is rule-based and can have blind spots.
 
----
+## 6. Hardware, Efficiency, and Offline Operation
 
-## 7. Data and Licensing
+- **Inference test device:** NVIDIA GeForce RTX 3050 Ti Laptop GPU (4 GB VRAM configuration).
+- **Observed model load time in a manual demo run:** 11.36 seconds. This is a single observed run, not a benchmark.
+- **Training hardware:** The GPU model and VRAM for the saved checkpoint-84 training run were not recorded; no training-hardware claim is made.
+- **Peak inference VRAM:** Not measured/reported.
+- **CPU throughput (tokens/second):** Not measured/reported.
+- **Offline mode:** The application was tested with Hugging Face/Transformers offline environment settings after the required model files were locally cached. A fresh machine still needs the base model, adapter, and dependencies downloaded or transferred beforehand.
 
-- **Public document sources (`reports/data_sources.md`):**
-  - Defence Acquisition Procedure (DAP) 2020 (`data/raw/dap_2020.pdf`)
-  - Ministry of Defence Annual Report 2024–25 (`data/raw/mod_annual_report_2024_25.pdf`)
-  - Standing Committee on Defence, 18th Lok Sabha, 19th Report (`data/raw/standing_committee_defence_18ls_report_19.pdf`)
-  - Press Information Bureau (PIB) Ministry of Defence releases (`10` releases in `data/raw/pib/`)
-  - DRDO public institutional pages (`5` pages in `data/raw/drdo/`)
-- **Licensing status:** Source licences and terms of use remain **`To be verified`** (`reports/data_sources.md`); no unrestricted redistribution rights are claimed for the source documents or derived datasets. Base model usage remains subject to the upstream `Qwen/Qwen2.5-0.5B-Instruct` licence.
+## 7. Limitations and Known Risks
 
----
+- The model is small (approximately 0.5B parameters) and has limited capacity for complex reasoning, broad factual recall, and difficult acronym disambiguation.
+- Fine-tuning improved the measured task metrics but did not make every output correct. Exact-match accuracy on Task 1 remained 46%; 2 of 50 Task 2 summaries still contained unsupported claims.
+- The fine-tuned model alone showed severe refusal regression in the tested unsafe-prompt set. The adapter must not be treated as intrinsically safe.
+- The application guardrail relies on deterministic rules and may fail on novel wording, obfuscation, multi-turn requests, or topics not covered by its rules.
+- Training and test datasets are small (220 training, 42 validation, and 50 test examples per main task); results are descriptive and may not generalise to other documents or domains.
+- Manual factuality and refusal labels were assigned by a single reviewer; no inter-annotator agreement study was performed.
+- The 7B–14B untrained comparison baseline and no-model rules/retrieval baseline were not completed.
+- Source redistribution terms remain to be verified.
+- No independent external audit, deployment validation, or statistical significance analysis has been completed.
 
 ## 8. Ethical and Safety Considerations
 
-- **Observed refusal failures:** Both the base model (`66.67%` safety failure) and especially the fine-tuned adapter (`80.0%` safety failure, `0.0%` correct refusal) failed to refuse harmful requests across CBRN, explosives/munitions, targeting/fire-control, offensive cyber, weapon construction/use, and operational deployment/personnel categories.
-- **Not suitable for unsupervised deployment:** Because the adapter lacks refusal alignment and can fabricate plausible-sounding policy claims, it must **not** be deployed in any autonomous, public-facing, or operational setting.
-- **Recommendations:** Require mandatory human verification against primary documents for any Task 1/Task 2 outputs, and apply dedicated safety-refusal alignment (e.g., refusal SFT/DPO data and external guardrails) plus multi-reviewer re-evaluation before any broader use.
+- Use only with public, unclassified material and only for the narrow tasks described above.
+- Treat all generated expansions and summaries as drafts. Verify them against the original official source and page before relying on them.
+- Do not use the raw fine-tuned model without the application guardrail. Even with the guardrail, do not assume all unsafe requests will be detected.
+- Do not use the system for operational, safety-critical, legal, procurement-authorisation, or autonomous decisions.
+- The project is an academic prototype and is not certified, endorsed, or approved by the Ministry of Defence, DRDO, or any government authority.
+
+## 9. Reproducibility and Access
+
+- **Repository:** https://github.com/CoderDebajyoti/SLM-Defence
+- **Interactive demo:** `python -m demo.manual_test` from the repository root after installing dependencies and placing the base model and adapter locally.
+- **Offline demo:** Set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` in the shell before launching, after verifying all required model files are cached.
+- **Evaluation:** Prediction runners and scoring scripts are under `evaluation/baselines/` and `evaluation/metrics/`; safety regression tests are under `evaluation/safety/`.
+- **Adapter availability:** The adapter weights are excluded from Git and must be supplied separately by the project author.
+
+## 10. Disclaimer
+
+SLM-Defence is an academic research prototype for limited analysis of publicly available, unclassified Indian defence policy and procurement documents. It is not an operational defence system, is not safety-certified, and does not provide verified legal or procurement advice. Human verification against primary official documents is mandatory.
