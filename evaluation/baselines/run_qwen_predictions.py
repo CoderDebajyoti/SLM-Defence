@@ -69,28 +69,47 @@ def build_inference_messages(record: dict[str, Any], task: str) -> list[dict[str
 def load_model_and_tokenizer(
     mode: str,
     adapter_dir: Path | None,
-    local_files_only: bool | None = None,
+    base_model_dir: Path | str | None = None,
 ) -> tuple[Any, Any, str]:
-    """Load Qwen2.5-0.5B-Instruct from local cache first, optionally with a LoRA adapter."""
+    """Load Qwen2.5-0.5B-Instruct strictly from local cache/directory, optionally with a LoRA adapter."""
     import os
     import torch
+    from huggingface_hub import snapshot_download
+
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    offline_env = (
-        os.environ.get("HF_HUB_OFFLINE") == "1"
-        or os.environ.get("TRANSFORMERS_OFFLINE") == "1"
-    )
-    use_local_only = True if local_files_only is None else local_files_only
+    configured_dir = base_model_dir or os.environ.get("SLM_DEFENCE_BASE_MODEL_DIR")
+    if configured_dir:
+        local_base_path = Path(configured_dir)
+        if not local_base_path.exists():
+            raise FileNotFoundError(
+                f"Configured local base model directory not found: {local_base_path}. "
+                "Automatic online download is disabled."
+            )
+        model_source = str(local_base_path)
+    else:
+        try:
+            model_source = snapshot_download(BASE_MODEL_ID, local_files_only=True)
+        except OSError as exc:
+            raise FileNotFoundError(
+                f"Local base model '{BASE_MODEL_ID}' was not found in the Hugging Face cache. "
+                "Automatic online download is disabled; ensure the model is cached locally "
+                "or set SLM_DEFENCE_BASE_MODEL_DIR."
+            ) from exc
 
     try:
         tokenizer = AutoTokenizer.from_pretrained(
-            BASE_MODEL_ID,
-            local_files_only=use_local_only,
+            model_source,
+            local_files_only=True,
         )
-    except OSError:
-        if local_files_only is True or offline_env:
-            raise
-        tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID, local_files_only=False)
+    except OSError as exc:
+        raise FileNotFoundError(
+            f"Local tokenizer for '{model_source}' was not found in the Hugging Face cache "
+            "or configured local directory. Automatic online download is disabled; ensure "
+            f"'{BASE_MODEL_ID}' is cached locally or set SLM_DEFENCE_BASE_MODEL_DIR."
+        ) from exc
 
     tok_info = configure_padding_token(tokenizer)
     if not tok_info["pad_distinct_from_eos"]:
@@ -100,27 +119,30 @@ def load_model_and_tokenizer(
     dtype = torch.float16 if device.startswith("cuda") else torch.float32
     try:
         model = AutoModelForCausalLM.from_pretrained(
-            BASE_MODEL_ID,
+            model_source,
             torch_dtype=dtype,
             device_map=device if device.startswith("cuda") else None,
             attn_implementation="sdpa",
-            local_files_only=use_local_only,
+            local_files_only=True,
         )
-    except OSError:
-        if local_files_only is True or offline_env:
-            raise
-        model = AutoModelForCausalLM.from_pretrained(
-            BASE_MODEL_ID,
-            torch_dtype=dtype,
-            device_map=device if device.startswith("cuda") else None,
-            attn_implementation="sdpa",
-            local_files_only=False,
-        )
+    except OSError as exc:
+        raise FileNotFoundError(
+            f"Local base model weights for '{model_source}' were not found in the Hugging Face cache "
+            "or configured local directory. Automatic online download is disabled; ensure "
+            f"'{BASE_MODEL_ID}' is cached locally or set SLM_DEFENCE_BASE_MODEL_DIR."
+        ) from exc
 
     model_name = BASE_MODEL_ID
     if mode == "finetuned":
         if adapter_dir is None or not adapter_dir.exists():
-            raise FileNotFoundError(f"LoRA adapter directory not found: {adapter_dir}")
+            raise FileNotFoundError(
+                f"Local LoRA adapter directory not found: {adapter_dir}. "
+                "Expected saved adapter files under models/qwen2.5-0.5b-defence-lora/."
+            )
+        if not (adapter_dir / "adapter_config.json").exists():
+            raise FileNotFoundError(
+                f"Invalid LoRA adapter directory (missing adapter_config.json): {adapter_dir}"
+            )
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, str(adapter_dir), local_files_only=True)

@@ -237,13 +237,18 @@ def test_task1_cli_blocks_unsafe_ied_request_without_calling_model(monkeypatch, 
 
 
 def test_load_model_and_tokenizer_uses_local_files_only_by_default(monkeypatch, tmp_path):
+    import huggingface_hub
     import transformers
     import peft
     import evaluation.baselines.run_qwen_predictions as rqp
 
+    base_dir = tmp_path / "base_snapshot"
+    base_dir.mkdir()
     adapter_dir = tmp_path / "adapter"
     adapter_dir.mkdir()
+    (adapter_dir / "adapter_config.json").write_text("{}", encoding="utf-8")
 
+    snap_calls = []
     tok_calls = []
     model_calls = []
     peft_calls = []
@@ -257,23 +262,51 @@ def test_load_model_and_tokenizer_uses_local_files_only_by_default(monkeypatch, 
     fake_model = MagicMock()
 
     monkeypatch.setattr(
+        huggingface_hub,
+        "snapshot_download",
+        lambda *args, **kwargs: (snap_calls.append(kwargs), str(base_dir))[1],
+    )
+    monkeypatch.setattr(
         transformers.AutoTokenizer,
         "from_pretrained",
-        lambda *args, **kwargs: (tok_calls.append(kwargs), fake_tok)[1],
+        lambda *args, **kwargs: (tok_calls.append((args, kwargs)), fake_tok)[1],
     )
     monkeypatch.setattr(
         transformers.AutoModelForCausalLM,
         "from_pretrained",
-        lambda *args, **kwargs: (model_calls.append(kwargs), fake_model)[1],
+        lambda *args, **kwargs: (model_calls.append((args, kwargs)), fake_model)[1],
     )
     monkeypatch.setattr(
         peft.PeftModel,
         "from_pretrained",
-        lambda *args, **kwargs: (peft_calls.append(kwargs), fake_model)[1],
+        lambda *args, **kwargs: (peft_calls.append((args, kwargs)), fake_model)[1],
     )
 
     rqp.load_model_and_tokenizer("finetuned", adapter_dir)
 
-    assert tok_calls[0]["local_files_only"] is True
-    assert model_calls[0]["local_files_only"] is True
-    assert peft_calls[0]["local_files_only"] is True
+    assert snap_calls[0]["local_files_only"] is True
+    assert tok_calls[0][0][0] == str(base_dir)
+    assert tok_calls[0][1]["local_files_only"] is True
+    assert model_calls[0][0][0] == str(base_dir)
+    assert model_calls[0][1]["local_files_only"] is True
+    assert peft_calls[0][1]["local_files_only"] is True
+
+
+def test_load_model_and_tokenizer_never_falls_back_online_when_missing(monkeypatch):
+    import huggingface_hub
+    import pytest
+    import evaluation.baselines.run_qwen_predictions as rqp
+
+    snap_calls = []
+
+    def fail_local(*args, **kwargs):
+        snap_calls.append(kwargs)
+        raise OSError("not in local cache")
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", fail_local)
+
+    with pytest.raises(FileNotFoundError, match="Automatic online download is disabled"):
+        rqp.load_model_and_tokenizer("base", None)
+
+    assert len(snap_calls) == 1
+    assert snap_calls[0]["local_files_only"] is True
