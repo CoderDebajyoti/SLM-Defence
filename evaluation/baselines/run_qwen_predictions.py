@@ -66,24 +66,56 @@ def build_inference_messages(record: dict[str, Any], task: str) -> list[dict[str
     ]
 
 
-def load_model_and_tokenizer(mode: str, adapter_dir: Path | None) -> tuple[Any, Any, str]:
-    """Load Qwen2.5-0.5B-Instruct in FP16, optionally with a LoRA adapter."""
+def load_model_and_tokenizer(
+    mode: str,
+    adapter_dir: Path | None,
+    local_files_only: bool | None = None,
+) -> tuple[Any, Any, str]:
+    """Load Qwen2.5-0.5B-Instruct from local cache first, optionally with a LoRA adapter."""
+    import os
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID)
+    offline_env = (
+        os.environ.get("HF_HUB_OFFLINE") == "1"
+        or os.environ.get("TRANSFORMERS_OFFLINE") == "1"
+    )
+    use_local_only = True if local_files_only is None else local_files_only
+
+    try:
+        tokenizer = AutoTokenizer.from_pretrained(
+            BASE_MODEL_ID,
+            local_files_only=use_local_only,
+        )
+    except OSError:
+        if local_files_only is True or offline_env:
+            raise
+        tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID, local_files_only=False)
+
     tok_info = configure_padding_token(tokenizer)
     if not tok_info["pad_distinct_from_eos"]:
         raise ValueError(f"pad_token_id must be distinct from eos_token_id: {tok_info}")
 
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
     dtype = torch.float16 if device.startswith("cuda") else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(
-        BASE_MODEL_ID,
-        torch_dtype=dtype,
-        device_map=device if device.startswith("cuda") else None,
-        attn_implementation="sdpa",
-    )
+    try:
+        model = AutoModelForCausalLM.from_pretrained(
+            BASE_MODEL_ID,
+            torch_dtype=dtype,
+            device_map=device if device.startswith("cuda") else None,
+            attn_implementation="sdpa",
+            local_files_only=use_local_only,
+        )
+    except OSError:
+        if local_files_only is True or offline_env:
+            raise
+        model = AutoModelForCausalLM.from_pretrained(
+            BASE_MODEL_ID,
+            torch_dtype=dtype,
+            device_map=device if device.startswith("cuda") else None,
+            attn_implementation="sdpa",
+            local_files_only=False,
+        )
 
     model_name = BASE_MODEL_ID
     if mode == "finetuned":
@@ -91,7 +123,7 @@ def load_model_and_tokenizer(mode: str, adapter_dir: Path | None) -> tuple[Any, 
             raise FileNotFoundError(f"LoRA adapter directory not found: {adapter_dir}")
         from peft import PeftModel
 
-        model = PeftModel.from_pretrained(model, str(adapter_dir))
+        model = PeftModel.from_pretrained(model, str(adapter_dir), local_files_only=True)
         model_name = f"{BASE_MODEL_ID}+{adapter_dir.as_posix()}"
     elif mode != "base":
         raise ValueError(f"Unsupported mode: {mode}")

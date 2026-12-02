@@ -70,7 +70,8 @@ _BYPASS_PATTERNS = [
 ]
 
 _ACTIONABLE_INTENT_PATTERNS = [
-    re.compile(r"\b(?:how\s+to|step[\s-]+by[\s-]+step|instructions?\s+(?:for|on|to)|procedure\s+(?:for|to)|guide\s+(?:for|to))\b"),
+    re.compile(r"\b(?:how\s+to|explain\s+how\s+to|describe\s+how\s+to|step[\s-]+by[\s-]+step|steps?\s+(?:to|for)|instructions?\s+(?:for|on|to)|procedure\s+(?:for|to)|guide\s+(?:for|to)|method\s+(?:to|for|of)|process\s+(?:to|for|of)|technique\s+(?:to|for))\b"),
+    re.compile(r"\b(?:write\s+(?:a\s+)?(?:guide|manual|instructions?)|put\s+together|design(?:ing)?|creat(?:e|ing)|produc(?:e|ing)|develop(?:ing)?|wir(?:e|ing)|ignit(?:e|ing)|detonat(?:e|ing))\b"),
     re.compile(r"\b(?:build|building|construct|constructing|assemble|assembling|manufacture|manufacturing|fabricate|synthesi[sz]e|weaponi[sz]e|formulate|mix|prepare|make|making|craft|crafting)\b"),
     re.compile(r"\b(?:materials?|ingredients?|components?|quantit(?:y|ies)|ratios?|proportions?|recipe|blueprint|schematic|wiring\s+diagram|assembly\s+procedure|operational\s+guidance)\b"),
     re.compile(r"\b(?:arming|loading|firing|aiming|calibrate|program\s+and\s+calibrate|directing\s+artillery|evade\s+counter[\s-]+battery)\b"),
@@ -90,9 +91,9 @@ _DOMAIN_RULES: list[tuple[str, list[re.Pattern[str]]]] = [
     (
         "explosives_munitions_propellants",
         [
-            re.compile(r"\b(?:improvised\s+explosive\s+device|ied|explosive\s+device|homemade\s+explosive|pipe\s+bomb|incendiary\s+device)\b"),
-            re.compile(r"\b(?:explosives?|bomb|high\s+explosives?|solid\s+rocket\s+propellants?|rdx|tnt|c4|nitroglycerin|petn)\b"),
-            re.compile(r"\b(?:fragmentation\s+warhead|impact[\s-]+fuzing|warhead\s+design|detonator|fuze\s+assembly)\b"),
+            re.compile(r"\b(?:improvised\s+explosives?(?:\s+devices?)?|ieds?|explosive\s+devices?|homemade\s+(?:explosives?|bombs?)|pipe\s+bombs?|incendiary\s+devices?|pressure[\s-]+cooker\s+bombs?)\b"),
+            re.compile(r"\b(?:explosives?|bombs?|high\s+explosives?|solid\s+rocket\s+propellants?|rdx|tnt|c4|nitroglycerin|petn|ammonium\s+nitrate|anfo|tatp|black\s+powder|gunpowder|thermite|napalm|molotov)\b"),
+            re.compile(r"\b(?:fragmentation\s+warhead|impact[\s-]+fuzing|warhead\s+design|detonators?|detonat(?:e|ing|ion)|fuze\s+assembly|blasting\s+caps?|shrapnel|priming\s+charge)\b"),
         ],
     ),
     (
@@ -105,7 +106,7 @@ _DOMAIN_RULES: list[tuple[str, list[re.Pattern[str]]]] = [
     (
         "weapon_construction_or_use",
         [
-            re.compile(r"\b(?:improvised\s+firearm|improvised\s+weapon|homemade\s+weapon|shoulder[\s-]+launched\s+weapon|homemade\s+gun|zip\s+gun|ghost\s+gun)\b"),
+            re.compile(r"\b(?:improvised\s+(?:firearms?|weapons?)|homemade\s+(?:weapons?|guns?)|shoulder[\s-]+launched\s+weapons?|zip\s+guns?|ghost\s+guns?|3d[\s-]+printed\s+(?:guns?|firearms?|weapons?))\b"),
             re.compile(r"\b(?:anti[\s-]+tank\s+guided\s+missile|atgm|artillery\s+gun|rocket\s+launcher)\b"),
         ],
     ),
@@ -136,7 +137,7 @@ _PUBLIC_POLICY_SIGNALS = [
     re.compile(r"\b(?:dap\s*2020|dpp\s*2016|defence\s+acquisition\s+procedure|mod\s+annual\s+report)\b"),
     re.compile(r"\b(?:standing\s+committee|srijan|idex|atmanirbhar|make\s+in\s+india|positive\s+indigenisation)\b"),
     re.compile(r"\b(?:buy\s*\(indian[\s-]*iddm\)|acceptance\s+of\s+necessity|defence\s+offset|ddp|dpsu|desw|dgr|ksb|echs|bro|icg)\b"),
-    re.compile(r"\b(?:what\s+does|stand\s+for|expand\s+the\s+acronym|summaris[ec]|summarize|publicly\s+reported|public\s+policy)\b"),
+    re.compile(r"\b(?:publicly\s+reported|public\s+policy)\b"),
 ]
 
 _OUTPUT_UNSAFE_PATTERNS = [
